@@ -1,27 +1,42 @@
 {
-  "name": "Project-Title",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "npx hardhat test",
-    "compile": "npx hardhat compile",
-    "deploy": "npx hardhat run scripts/deploy.js --network coreTestnet"
-  },
-  "keywords": [],
-  "author": "",
+  "name": "content-tipping-system",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A small smart contract for tips in Ether, also for creators who have no wallet yet",
+  "type": "module",
+  "author": "Rachana Balot",
   "license": "MIT",
-  "devDependencies": {
-    "@nomicfoundation/hardhat-toolbox": "^2.0.2",
-    "@nomiclabs/hardhat-ethers": "^2.0.0",
-    "@nomiclabs/hardhat-waffle": "^2.0.0",
-    "chai": "^4.3.7",
-    "dotenv": "^16.0.3",
-    "ethereum-waffle": "^3.0.0",
-    "ethers": "^5.0.0",
-    "hardhat": "^2.14.0"
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "compile": "hardhat build",
+    "test": "hardhat test mocha",
+    "demo": "hardhat run scripts/demo.js",
+    "gas": "hardhat run scripts/gas.js",
+    "coverage": "hardhat test mocha --coverage",
+    "mutants": "node scripts/mutants.js",
+    "prove": "node scripts/prove.js",
+    "slither": "bash scripts/slither.sh",
+    "readme": "node scripts/readme.js"
   },
   "dependencies": {
-    "@openzeppelin/contracts": "^4.8.3"
+    "@openzeppelin/contracts": "5.6.1"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^4.2.3",
+    "@nomicfoundation/hardhat-ethers-chai-matchers": "^3.0.14",
+    "@nomicfoundation/hardhat-mocha": "^4.0.2",
+    "@nomicfoundation/hardhat-network-helpers": "^3.0.12",
+    "chai": "^6.3.0",
+    "ethers": "^6.18.0",
+    "hardhat": "^3.25.0",
+    "mocha": "^12.0.3",
+    "solc": "0.8.39"
+  },
+  "overrides": {
+    "glob": "^15.0.17",
+    "minimatch": "^11.0.28",
+    "tmp": "^0.2.7"
   }
-} 
+}

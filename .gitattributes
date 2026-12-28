@@ -1,0 +1,2 @@
+# The same line endings on every system. The scripts compare texts that go over several lines.
+* text=auto eol=lf
